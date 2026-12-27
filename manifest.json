@@ -3,7 +3,7 @@
   "short_name": "Suez Store",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f1f4f1",
+  "background_color": "#1a1e27",
   "theme_color": "#0f6b53",
   "lang": "ar",
   "dir": "rtl",
