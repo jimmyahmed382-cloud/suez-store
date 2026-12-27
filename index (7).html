@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suez Store</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1e27">
+  <style>
+    body{font-family:system-ui,sans-serif;background:#1a1e27;color:#f3f1ec;margin:0;padding:14px 14px 100px}
+    [hidden]{display:none!important}
+    svg{display:block}
+    .top{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+    .top .logo{width:28px}
+    #search{flex:1;min-width:0;background:#282d38;border:1px solid #3a404d;border-radius:10px;color:#fff;padding:11px 12px;font-size:15px}
+    #scanBtn{background:#282d38;border:1px solid #3a404d;border-radius:10px;font-size:19px;padding:8px 11px}
+    h1{font-family:Georgia,serif;font-size:24px;margin:0}
+    .sub{color:#a9adb7;margin:4px 0 14px;font-size:14px}
+    .banner{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #d9b56c;border-radius:14px;padding:18px;background:linear-gradient(110deg,#252a35 40%,#5a4f3c)}
+    .banner b{font-family:Georgia,serif;font-size:21px;display:block}
+    .banner small{color:#c9c6bd;display:block;margin:6px 0 12px}
+    .banner svg{width:62px;flex:none}
+    .gold{background:#d9b56c;color:#1a1e27;border:0;border-radius:8px;padding:9px 14px;font-weight:bold;font-size:14px}
+    .head{font-size:18px;margin:20px 0 10px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .tile{background:linear-gradient(135deg,#282d38 60%,#4a4233);border:1px solid #4a4d55;border-radius:14px;color:#fff;min-height:82px;font-size:18px;font-weight:bold;padding:10px}
+    .tile small{display:block;color:#d9b56c;font-size:12px;font-weight:normal;margin-top:4px}
+    .back{background:none;border:0;color:#d9b56c;font-size:16px;padding:4px 0}
+    .card{display:flex;gap:10px;align-items:center;background:#282d38;border:1px solid #3d424e;border-radius:12px;padding:8px;margin-bottom:8px}
+    .pic{position:relative;width:64px;height:64px;flex:none;border-radius:8px;background:#1a1e27;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#d9b56c;font-size:22px}
+    .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .info{flex:1;min-width:0}
+    .name{font-size:14px;overflow-wrap:anywhere}
+    .line{display:flex;gap:8px;align-items:baseline;margin-top:4px}
+    .price{color:#d9b56c;font-weight:bold}
+    .qty{color:#a9adb7;font-size:12px}
+    .out{color:#ff8a80}
+    .gsearch{color:#a9adb7;font-size:12px;text-decoration:none}
+    .add{background:#d9b56c;color:#1a1e27;font-weight:bold;border:0;border-radius:8px;padding:8px 10px}
+    .step{display:inline-flex;align-items:center;gap:4px}
+    .step button{width:30px;height:30px;border:0;border-radius:7px;background:#d9b56c;color:#1a1e27;font-size:19px}
+    .step b{min-width:22px;text-align:center}
+    .social{display:flex;gap:16px;justify-content:center;margin-top:22px}
+    .social a{color:#d9b56c;font-size:14px;text-decoration:none}
+    nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#20242e;border-top:1px solid #3a404d;z-index:5}
+    nav button,nav a{flex:1;background:none;border:0;color:#a9adb7;font-size:12px;padding:10px 0 14px;text-align:center;text-decoration:none}
+    nav span{display:block;font-size:20px;margin-bottom:3px}
+    nav .on{color:#d9b56c}
+    #panel{position:fixed;inset:0;background:#1a1e27;z-index:10;overflow-y:auto;padding:16px}
+    .row{background:#282d38;border:1px solid #3d424e;border-radius:12px;padding:12px;margin-bottom:10px}
+    .total{font-size:21px;font-weight:bold;margin:16px 0;color:#d9b56c}
+    .big{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#d9b56c;color:#1a1e27;font-weight:bold;border:0;border-radius:10px;padding:14px;font-size:17px;margin-bottom:10px}
+    .big.alt{background:none;color:#d9b56c;border:1px solid #d9b56c}
+    .x{background:none;border:0;color:#ff8a80}
+    #scanner{position:fixed;inset:0;background:#000;z-index:20;padding:16px;display:flex;flex-direction:column;gap:12px}
+    #reader{width:100%}
+    #scanMsg{text-align:center;min-height:26px}
+    #splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 42%,#4a3f28,#1a1e27 60%);animation:spOut .5s 1.9s forwards;pointer-events:none}
+    #splash svg{width:90px}
+    .sp-name{font-family:Georgia,serif;color:#d9b56c;font-size:30px;letter-spacing:4px;direction:ltr}
+    .sp-bar{position:absolute;bottom:60px;width:70%;height:3px;background:#444}
+    .sp-bar i{display:block;height:100%;background:#d9b56c;animation:load 1.9s forwards}
+    @keyframes load{from{width:0}to{width:100%}}
+    @keyframes spOut{to{opacity:0;visibility:hidden}}
+    .pt{padding:0;overflow:hidden}
+    .pt img{display:block;width:100%;height:105px;object-fit:contain;background:#2a2e37}
+    .pt b{display:block;padding:9px;font-size:16px}
+  </style>
+</head>
+<body>
+  <div id="splash"><svg viewBox="0 0 64 84" fill="none" stroke="#d9b56c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58c0-9-14-15-14-31a24 24 0 0 1 48 0c0 16-14 22-14 31z"/><path d="M35 14 23 34h9l-3 16 13-22h-9z"/><path d="M23 65h18M23 71h18M27 78h10"/></svg><div class="sp-name">SUEZ STORE</div><div class="sub">أدوات كهربائية وإنارة</div><div class="sp-bar"><i></i></div></div>
+  <div class="top"><div class="logo"><svg viewBox="0 0 64 84" fill="none" stroke="#d9b56c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58c0-9-14-15-14-31a24 24 0 0 1 48 0c0 16-14 22-14 31z"/><path d="M35 14 23 34h9l-3 16 13-22h-9z"/><path d="M23 65h18M23 71h18M27 78h10"/></svg></div><input id="search" placeholder="دوّر على منتج"><button id="scanBtn" aria-label="امسح الباركود">📷</button></div>
+  <div id="cats"></div>
+  <div id="list"></div>
+  <div class="social"><a href="https://www.tiktok.com/@a7medjimmy6" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1AdfLcGPJv/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/jimmy544389" target="_blank" rel="noopener">Instagram</a></div>
+
+  <div id="scanner" hidden>
+    <div id="reader"></div>
+    <div id="scanMsg"></div>
+    <button id="scanClose" class="big alt">قفل الكاميرا</button>
+  </div>
+
+  <nav>
+    <button data-cat="home" id="tHome"><span>🏠</span>الرئيسية</button>
+    <button data-cat="types" id="tTypes"><span>📖</span>الأقسام</button>
+    <button id="bar" data-tab="cart"></button>
+    <a href="https://wa.me/201092967350" target="_blank" rel="noopener"><span>💬</span>واتساب</a>
+  </nav>
+  <div id="panel" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="products.js"></script>
+  <script>
+
+    var BRANDS = ["فينوس", "شواب", "اليوس", "السويدي", "شنايدر", "باند", "روفان", "العبيدي", "أخرى"];
+    var CATS = ["لمبات", "سبوتات وبانيل", "شرايط وباور سبلاي", "مشتركات", "مفاتيح", "برايز", "لقم", "سلك", "إكسسوارات"];
+    var current = "";
+    var cart = {};
+    try { cart = JSON.parse(localStorage.getItem("suez-cart") || "{}"); } catch (e) { cart = {}; }
+
+    function find(name) {
+      for (var i = 0; i < products.length; i++) if (products[i].name === name) return products[i];
+      return null;
+    }
+    function save() { try { localStorage.setItem("suez-cart", JSON.stringify(cart)); } catch (e) {} }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+
+    function cartInfo() {
+      var n = 0, total = 0;
+      for (var name in cart) {
+        var p = find(name);
+        if (!p) { delete cart[name]; continue; }
+        n += cart[name]; total += cart[name] * p.price;
+      }
+      return { n: n, total: total };
+    }
+
+    function change(name, d) {
+      var p = find(name);
+      var c = (cart[name] || 0) + d;
+      if (c > p.qty) c = p.qty;
+      if (c <= 0) delete cart[name]; else cart[name] = c;
+      save(); render();
+    }
+
+    function stepper(p) {
+      var n = cart[p.name] || 0;
+      var k = esc(p.name);
+      if (p.qty <= 0) return '<button class="add" disabled>خلصان</button>';
+      if (n === 0) return '<button class="add" data-act="add" data-name="' + k + '">أضف للسلة</button>';
+      return '<span class="step"><button data-act="plus" data-name="' + k + '">+</button><b>' + n +
+             '</b><button data-act="minus" data-name="' + k + '">−</button></span>';
+    }
+
+    function card(p) {
+      var pic = '<div class="pic">' + p.name.charAt(0) +
+        (p.img ? '<img src="' + p.img + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>';
+      return '<div class="card">' + pic + '<div class="info">' +
+        '<div class="name">' + p.name + '</div>' +
+        '<a class="gsearch" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(p.name) + '">🔍 صور</a>' +
+        '<div class="line"><span class="price">' + (p.from ? 'يبدأ من ' : '') + p.price + ' جنيه</span>' +
+        '<span class="qty' + (p.qty > 0 ? '' : ' out') + '">' + (p.qty > 0 ? 'متوفر' : 'خلصان') + '</span></div>' +
+        '</div><div class="act">' + stepper(p) + '</div></div>';
+    }
+
+    function show() {
+      var word = document.getElementById("search").value.toLowerCase().trim();
+      if ((!current || current === "types") && !word) { document.getElementById("list").innerHTML = ""; return; }
+      var html = "";
+      for (var c = 0; c < CATS.length; c++) {
+        var group = "";
+        for (var i = 0; i < products.length; i++) {
+          var p = products[i];
+          if (p.cat !== CATS[c]) continue;
+          if (current && current !== "types" && p.brand !== current && p.cat !== current) continue;
+          if (p.name.toLowerCase().indexOf(word) < 0) continue;
+          group += card(p);
+        }
+        if (group) html += '<h2 class="head">' + CATS[c] + '</h2>' + group;
+      }
+      document.getElementById("list").innerHTML = html || (word ? '<p>مفيش نتائج</p>' : '<p>قريباً</p>');
+    }
+
+    function count(key, val) { return products.filter(function (p) { return p[key] === val; }).length; }
+    function tiles(list, key) {
+      return '<div class="grid">' + list.map(function (x) {
+        var n = count(key, x);
+        return '<button class="tile" data-cat="' + x + '">' + x + '<small>' + (n ? n + ' صنف' : 'قريباً') + '</small></button>';
+      }).join("") + '</div>';
+    }
+    function showCats() {
+      var h = "";
+      if (current === "types") h = '<h2 class="head">الأقسام</h2>' + tiles(CATS.filter(function (c) { return count("cat", c); }), "cat");
+      else if (current) h = '<button class="back" data-cat="home">→ رجوع</button> <b>' + current + '</b>';
+      else h = '<h1>أهلاً بيك في Suez Store</h1><div class="sub">كل أدوات الكهربا والإنارة في مكان واحد</div>' +
+        '<div class="banner"><div><b>لمبات وإنارة</b><small>كل المقاسات والألوان</small><button class="gold" data-cat="لمبات">شوف اللمبات</button></div><svg viewBox="0 0 64 84" fill="none" stroke="#d9b56c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 58c0-9-14-15-14-31a24 24 0 0 1 48 0c0 16-14 22-14 31z"/><path d="M35 14 23 34h9l-3 16 13-22h-9z"/><path d="M23 65h18M23 71h18M27 78h10"/></svg></div>' +
+        '<h2 class="head">الأقسام الرئيسية</h2><div class="grid">' +
+        [["مفاتيح","switches"],["لمبات","lamps"],["لقم","smart"],["برايز","sockets"]].map(function (c) {
+          return '<button class="tile pt" data-cat="' + c[0] + '"><img src="cat-' + c[1] + '.jpg" alt=""><b>' + c[0] + '</b></button>';
+        }).join("") + '</div>' +
+        '<h2 class="head">البراندات</h2>' + tiles(BRANDS, "brand");
+      document.getElementById("cats").innerHTML = h;
+      document.getElementById("tHome").className = current === "types" ? "" : "on";
+      document.getElementById("tTypes").className = current === "types" ? "on" : "";
+    }
+
+    function showBar() {
+      var s = cartInfo(), bar = document.getElementById("bar");
+      bar.innerHTML = '<span>🛒</span>السلة' + (s.n ? ' (' + s.n + ')' : '');
+    }
+
+    function showPanel() {
+      var panel = document.getElementById("panel");
+      if (panel.hidden) return;
+      var s = cartInfo();
+      if (s.n === 0) { panel.innerHTML = '<h1>🛒 السلة فاضية</h1><br><button class="big alt" data-act="close">كمّل تسوق</button>'; return; }
+      var h = '<h1>🛒 السلة</h1>';
+      var msg = "";
+      for (var name in cart) {
+        var p = find(name), n = cart[name], k = esc(name);
+        h += '<div class="row"><div class="name">' + p.name + '</div>' +
+          '<div class="price">' + n + ' × ' + p.price + ' = ' + (n * p.price) + ' جنيه</div>' +
+          '<span class="step"><button data-act="plus" data-name="' + k + '">+</button><b>' + n +
+          '</b><button data-act="minus" data-name="' + k + '">−</button></span> ' +
+          '<button class="x" data-act="del" data-name="' + k + '">حذف</button></div>';
+        msg += encodeURIComponent(name + " - " + n + " ب " + (n * p.price) + " جنيه") + "%0A";
+      }
+      if (Object.keys(cart).length > 1) msg += encodeURIComponent("الإجمالي: " + s.total + " جنيه");
+      h += '<div class="total">الإجمالي: ' + s.total + ' جنيه</div>' +
+        '<a class="big" href="https://wa.me/201092967350?text=' + msg + '">ابعت الطلب واتساب</a>' +
+        '<button class="big alt" data-act="clear">فضّي السلة</button>' +
+        '<button class="big alt" data-act="close">كمّل تسوق</button>';
+      panel.innerHTML = h;
+    }
+
+    var scanner = null, lastCode = "", lastTime = 0;
+    function scanMsg(t) { document.getElementById("scanMsg").textContent = t; }
+
+    function openScan() {
+      document.getElementById("scanner").hidden = false;
+      if (typeof Html5Qrcode === "undefined") { scanMsg("ما قدرتش أحمّل الماسح، اتأكد إن النت شغال"); return; }
+      scanMsg("وجّه الكاميرا على الباركود");
+      scanner = new Html5Qrcode("reader");
+      scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 260, height: 160 } }, onScan, function () {})
+        .catch(function () { scanMsg("ما قدرتش أفتح الكاميرا. اسمح بالكاميرا من إعدادات الموبايل"); });
+    }
+
+    function closeScan() {
+      document.getElementById("scanner").hidden = true;
+      var s = scanner; scanner = null;
+      if (s) { s.stop().then(function () { s.clear(); }).catch(function () {}); }
+    }
+
+    function onScan(text) {
+      var now = Date.now();
+      if (text === lastCode && now - lastTime < 2000) return;
+      lastCode = text; lastTime = now;
+      var found = null;
+      for (var i = 0; i < products.length; i++) if (products[i].code && products[i].code === text) found = products[i];
+      if (!found) { scanMsg("الباركود ده مش موجود في الأصناف: " + text); return; }
+      if (found.qty <= 0 || (cart[found.name] || 0) >= found.qty) { scanMsg("الكمية خلصت: " + found.name); return; }
+      change(found.name, 1);
+      scanMsg("✔ اتضاف: " + found.name);
+    }
+
+    function render() { show(); showBar(); showPanel(); }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      t = t.closest("button, a") || t;
+      if (t.id === "bar") {
+        document.getElementById("panel").hidden = false; render(); return;
+      }
+      if (t.id === "scanBtn") { openScan(); return; }
+      if (t.id === "scanClose") { closeScan(); return; }
+      var c = t.getAttribute("data-cat");
+      if (c) { current = c === "home" ? "" : c; showCats(); show(); window.scrollTo(0, 0); return; }
+      var act = t.getAttribute("data-act"), name = t.getAttribute("data-name");
+      if (act === "add" || act === "plus") change(name, 1);
+      else if (act === "minus") change(name, -1);
+      else if (act === "del") { delete cart[name]; save(); render(); }
+      else if (act === "clear") { cart = {}; save(); document.getElementById("panel").hidden = true; render(); }
+      else if (act === "close") { document.getElementById("panel").hidden = true; }
+    });
+
+    document.getElementById("search").addEventListener("input", show);
+    showCats();
+    render();
+    setTimeout(function () { var sp = document.getElementById("splash"); if (sp) sp.remove(); }, 2400);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
